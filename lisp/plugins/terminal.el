@@ -1,22 +1,28 @@
-;;; terminal.el --- Terminal nativo em C (vterm) com splits rápidos -*- lexical-binding: t; -*-
+;;; terminal.el --- Terminal libghostty (ghostel) com Fish + fallback vterm -*- lexical-binding: t; -*-
 
-(use-package vterm
+;; Ghostel: emulador baseado em libghostty-vt (Kitty protocols, truecolor, Fish nativo)
+(use-package ghostel
   :custom
-  (vterm-shell "/usr/bin/fish")
-  (vterm-always-compile-module t)
-  (vterm-max-scrollback 10000)
-  (vterm-kill-buffer-on-exit t)
-  :bind (:map vterm-mode-map
-              ;; Permite sair do vterm para outros splits com Alt+hjkl (igual ao Neovim)
+  (ghostel-shell "/usr/bin/fish")
+  (ghostel-module-auto-install 'download)
+  (ghostel-kill-buffer-on-exit t)
+  (ghostel-keymap-exceptions
+   '("C-c" "C-x" "C-u" "C-h" "M-x" "M-:" "C-\\" "M-h" "M-j" "M-k" "M-l"))
+  :bind (:map ghostel-mode-map
               ("M-h" . evil-window-left)
               ("M-j" . evil-window-down)
               ("M-k" . evil-window-up)
               ("M-l" . evil-window-right)))
 
-(defun my/vterm-toggle ()
-  "Abre ou esconde um split horizontal embaixo com vterm (estilo toggleterm)."
+;; Integração oficial do Ghostel com Evil Mode (insert/normal + alt-screen TUIs)
+(use-package evil-ghostel
+  :after (ghostel evil)
+  :hook (ghostel-mode . evil-ghostel-mode))
+
+(defun my/terminal-toggle ()
+  "Abre ou esconde um split horizontal embaixo com ghostel (estilo toggleterm)."
   (interactive)
-  (let* ((buf (get-buffer "*vterm*"))
+  (let* ((buf (get-buffer "*ghostel*"))
          (win (and buf (get-buffer-window buf))))
     (if win
         (delete-window win)
@@ -24,19 +30,32 @@
         (select-window new-win)
         (if buf
             (switch-to-buffer buf)
-          (vterm))))))
+          (ghostel))))))
 
-(defun my/vterm-vsplit ()
-  "Abre um split vertical ao lado com vterm (ótimo para TUIs como agy)."
+(defun my/terminal-vsplit ()
+  "Abre um split vertical ao lado com ghostel (ótimo para TUIs como agy ou yazi)."
   (interactive)
-  (let* ((buf (get-buffer "*vterm*"))
+  (let* ((buf (get-buffer "*ghostel*"))
          (win (and buf (get-buffer-window buf))))
     (if win
         (select-window win)
       (select-window (split-window-right))
       (if buf
           (switch-to-buffer buf)
-        (vterm)))))
+        (ghostel)))))
+
+;; vterm mantido como backend do module-ai-term.el
+(use-package vterm
+  :custom
+  (vterm-shell "/usr/bin/fish")
+  (vterm-always-compile-module t)
+  (vterm-max-scrollback 10000)
+  (vterm-kill-buffer-on-exit t)
+  :bind (:map vterm-mode-map
+              ("M-h" . evil-window-left)
+              ("M-j" . evil-window-down)
+              ("M-k" . evil-window-up)
+              ("M-l" . evil-window-right)))
 
 (provide 'plugins/terminal)
 ;;; terminal.el ends here

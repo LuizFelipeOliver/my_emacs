@@ -1,16 +1,19 @@
 ;;; options.el --- Opções do editor e visual (estilo init.lua) -*- lexical-binding: t; -*-
 
-;; Interface limpa e fonte
+;; Interface limpa, fonte e transparência real do fundo (blur do Hyprland)
 (set-fringe-mode 10)
 (set-face-attribute 'default nil :font "Iosevka Nerd Font Mono" :height 110)
+(add-to-list 'default-frame-alist '(alpha-background . 90))
+(set-frame-parameter nil 'alpha-background 90)
 
-;; Tema Gruvbox (via doom-themes)
+;; Tema Synthwave neon (doom-outrun-electric)
 (use-package doom-themes
   :custom
   (doom-themes-enable-bold t)
   (doom-themes-enable-italic t)
+  (doom-outrun-electric-brighter-modeline t)
   :config
-  (load-theme 'doom-gruvbox t)
+  (load-theme 'doom-outrun-electric t)
   (doom-themes-org-config))
 
 ;; Qualidade de vida nativa
@@ -43,6 +46,7 @@
                 term-mode-hook
                 eshell-mode-hook
                 vterm-mode-hook
+                ghostel-mode-hook
                 dashboard-mode-hook))
   (add-hook mode (lambda () (display-line-numbers-mode 0))))
 

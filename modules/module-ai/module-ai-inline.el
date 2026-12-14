@@ -7,60 +7,60 @@
 (require 'module-ai-term)
 (require 'module-ai-send)
 
-;;; Faces do card inline (paleta Gruvbox Dark)
+;;; Faces do card inline (paleta Synthwave / doom-outrun-electric)
 
 (defface module-ai-inline-accent-face
-  '((t :foreground "#fabd2f" :background "#32302f" :weight bold))
+  '((t :foreground "#ff2afc" :background "#131033" :weight bold))
   "Barra vertical de destaque na esquerda do card."
   :group 'module-ai)
 
 (defface module-ai-inline-header-title-face
-  '((t :foreground "#fabd2f" :background "#3c3836" :weight bold))
+  '((t :foreground "#42c6ff" :background "#1f1147" :weight bold))
   "Título (provider) no cabeçalho do card."
   :group 'module-ai)
 
 (defface module-ai-inline-header-hint-face
-  '((t :foreground "#928374" :background "#3c3836" :slant italic :extend t))
+  '((t :foreground "#7984D1" :background "#1f1147" :slant italic :extend t))
   "Dicas de atalho no cabeçalho do card."
   :group 'module-ai)
 
 (defface module-ai-inline-body-face
-  '((t :foreground "#ebdbb2" :background "#32302f" :extend t))
+  '((t :foreground "#f2f3f7" :background "#131033" :extend t))
   "Corpo de texto do card inline."
   :group 'module-ai)
 
 (defface module-ai-inline-body-bg-face
-  '((t :background "#32302f" :extend t))
+  '((t :background "#131033" :extend t))
   "Fundo do corpo preservando as cores do Org Mode."
   :group 'module-ai)
 
 (defface module-ai-inline-codeblock-face
-  '((t :foreground "#ebdbb2" :background "#1d2021" :extend t))
+  '((t :foreground "#f2f3f7" :background "#090819" :extend t))
   "Fundo dos blocos de código (#+begin_src) no card."
   :group 'module-ai)
 
 (defface module-ai-inline-codeblock-bg-face
-  '((t :background "#1d2021" :extend t))
+  '((t :background "#090819" :extend t))
   "Fundo do bloco de código preservando o syntax highlight do Tree-sitter/font-lock."
   :group 'module-ai)
 
 (defface module-ai-inline-codeblock-accent-face
-  '((t :foreground "#8ec07c" :background "#1d2021"))
+  '((t :foreground "#42c6ff" :background "#090819"))
   "Barra esquerda dos blocos de código dentro do card."
   :group 'module-ai)
 
 (defface module-ai-inline-codeblock-lang-face
-  '((t :foreground "#928374" :background "#1d2021" :slant italic :extend t))
+  '((t :foreground "#df85ff" :background "#090819" :slant italic :extend t))
   "Rótulo da linguagem no topo do bloco de código."
   :group 'module-ai)
 
 (defface module-ai-inline-bullet-face
-  '((t :foreground "#fe8019" :background "#32302f" :weight bold))
+  '((t :foreground "#ffd400" :background "#131033" :weight bold))
   "Marcador de lista (•) no card."
   :group 'module-ai)
 
 (defface module-ai-inline-loading-face
-  '((t :foreground "#a89984" :background "#32302f" :slant italic :extend t))
+  '((t :foreground "#919ad9" :background "#131033" :slant italic :extend t))
   "Texto de carregamento do card inline."
   :group 'module-ai)
 
@@ -250,7 +250,7 @@
                    (or (ignore-errors (nerd-icons-mdicon "nf-md-robot_outline")) "◆")
                  "◆"))
          (header (concat
-                  (propertize "▎ " 'face '(:foreground "#fabd2f" :background "#3c3836" :weight bold))
+                  (propertize "▎ " 'face '(:foreground "#ff2afc" :background "#1f1147" :weight bold))
                   (propertize (format "%s %s" icon title) 'face 'module-ai-inline-header-title-face)
                   (propertize "   SPC a x fecha · SPC a y copia · SPC a o abrir .org\n"
                               'face 'module-ai-inline-header-hint-face)))

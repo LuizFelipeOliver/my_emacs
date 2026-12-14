@@ -3,15 +3,15 @@
 (use-package hl-todo
   :custom
   (hl-todo-keyword-faces
-   '(("TODO"    . "#83a598")
-     ("FIXME"   . "#fb4934")
-     ("BUG"     . "#fb4934")
-     ("HACK"    . "#fabd2f")
-     ("WARN"    . "#fabd2f")
-     ("WARNING" . "#fabd2f")
-     ("NOTE"    . "#8ec07c")
-     ("PERF"    . "#d3869b")
-     ("XXX"     . "#fe8019")))
+   '(("TODO"    . "#42c6ff")
+     ("FIXME"   . "#e61f44")
+     ("BUG"     . "#e61f44")
+     ("HACK"    . "#ffd400")
+     ("WARN"    . "#ffd400")
+     ("WARNING" . "#ffd400")
+     ("NOTE"    . "#a7da1e")
+     ("PERF"    . "#ff2afc")
+     ("XXX"     . "#df85ff")))
   :config
   (global-hl-todo-mode 1))
 

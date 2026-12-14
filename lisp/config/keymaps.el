@@ -127,9 +127,9 @@
     (kbd "<leader>mm") #'gnus
     (kbd "<leader>mc") #'compose-mail
 
-    ;; Terminal (vterm)
-    (kbd "<leader>tt") #'my/vterm-toggle
-    (kbd "<leader>tv") #'my/vterm-vsplit
+    ;; Terminal (ghostel / libghostty)
+    (kbd "<leader>tt") #'my/terminal-toggle
+    (kbd "<leader>tv") #'my/terminal-vsplit
 
     ;; Config / Elisp (igual ao init.lua: ve, vs, vx)
     (kbd "<leader>ve") #'my/find-config-file
