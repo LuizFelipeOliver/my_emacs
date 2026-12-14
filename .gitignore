@@ -1,0 +1,37 @@
+# Pacotes e caches compilados do Emacs
+elpa/
+eln-cache/
+tree-sitter/
+auto-save-list/
+gnus/
+transient/
+eshell/
+url/
+
+# Estado de sessão, histórico e dados locais
+custom.el
+recentf
+recentf.eld
+bookmarks
+bookmarks.eld
+projects
+projects.eld
+history
+places
+tramp
+.emacs.desktop
+.emacs.desktop.lock
+network-security.data
+
+# Arquivos temporários, backups e locks do Emacs
+*~
+\#*\#
+.\#*
+*.elc
+
+# Temas gerados dinamicamente pelo DMS/Matugen
+themes/dank-emacs-theme.el
+
+# Credenciais locais (nunca versionar)
+.authinfo
+.authinfo.gpg
